@@ -1,9 +1,9 @@
 name: codecraft_qr
 description: A complete Flutter QR toolkit for generating, styling, scanning, parsing and exporting QR codes with smart content builders.
-version: 0.1.0
+version: 0.1.1
 homepage: https://iamrama.co.in/
-# repository: https://github.com/<your-account>/codecraft_qr   # <- add your real GitHub URL before publishing
-issue_tracker: https://github.com/<your-account>/codecraft_qr/issues
+repository: https://github.com/iamrama/codecraft_qr
+issue_tracker: https://github.com/iamrama/codecraft_qr/issues
 screenshots:
   - description: 'Home screen of the example app.'
     path: screenshots/home.png
