@@ -87,28 +87,6 @@ flutter run
 
 The app, *CodeCraft QR Studio*, has ten screens (Dashboard, Create, Content Builder, Designer, Scanner, Scan Result, History, Export, Batch, Settings) and uses only the public SDK API.
 
-## Verify
-
-```bash
-flutter pub get
-dart format .
-flutter analyze
-flutter test
-cd example && flutter pub get && flutter analyze && flutter test && cd ..
-flutter test integration_test --device-id <device>   # run from example/, needs a device
-dart pub publish --dry-run
-```
-
-## Publish
-
-Only after every command above succeeds.
-
-```bash
-dart pub publish --dry-run
-dart pub publish
-```
-
-Or tag a release (`git tag v0.1.0 && git push --tags`) to publish through GitHub Actions with OIDC. Enable automated publishing for the repository on pub.dev first. Before publishing, replace the `repository` and `issue_tracker` placeholders in `pubspec.yaml` and check that the `environment` constraints suit stable Flutter.
 
 ## Privacy and security
 
