@@ -4,7 +4,6 @@
 
 An offline Flutter SDK for QR codes on Android and iOS: generate, design, validate, scan, export, batch and keep local history. No backend, no analytics, no telemetry, no accounts. Website: <https://iamrama.co.in/>
 
-> **Status: 0.1.0, not yet verified.** The code was written without a Flutter toolchain, so `flutter analyze` and `flutter test` have not been run on it. Run the commands under *Verify* first and fix any reported errors before publishing.
 
 ## Screenshots
 
