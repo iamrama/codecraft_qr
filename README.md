@@ -1,0 +1,132 @@
+# codecraft_qr
+
+**Create. Scan. Customize. Manage.**
+
+An offline Flutter SDK for QR codes on Android and iOS: generate, design, validate, scan, export, batch and keep local history. No backend, no analytics, no telemetry, no accounts. Website: <https://iamrama.co.in/>
+
+> **Status: 0.1.0, not yet verified.** The code was written without a Flutter toolchain, so `flutter analyze` and `flutter test` have not been run on it. Run the commands under *Verify* first and fix any reported errors before publishing.
+
+## Screenshots
+
+<p>
+  <img src="screenshots/home.png" width="260" alt="Home screen of the example app">
+  <img src="screenshots/scanner.png" width="260" alt="Scanner screen of the example app">
+</p>
+
+## Features
+
+- QR versions 1–40, error correction L/M/Q/H, numeric / alphanumeric / byte modes, UTF-8, automatic version selection (encoder: the `qr` package).
+- Designer drawn with `CustomPainter`: module shapes, eye shapes and colours, gradients, transparent background, logo with safe zone, frames (rounded, caption, scan-me, brand), and seven presets (Classic, Minimal, Modern, Rounded, Corporate, Colorful, Premium).
+- Readability validation: contrast, colours, quiet zone, module size, resolution, error correction vs. logo coverage, and a decode of the rendered pixels with an independent decoder (`zxing2`). A code is reported as verified only when that decode succeeds.
+- Content builders: URL, Wi-Fi, contact (vCard), email, phone, SMS, location, event, UPI, WhatsApp, deep link, plus `QRParser.parse / validate / detectType`.
+- URL safety: shows the destination, flags dangerous schemes, shorteners, IP hosts, punycode and embedded credentials. It never opens anything by itself and never claims a link is safe.
+- Scanner: camera (`mobile_scanner`) and gallery images, single or continuous mode, torch, camera switch, zoom, duplicate suppression. The engine is replaceable (`QRScannerEngine`).
+- Export: PNG, SVG (sanitised), PDF, ZIP; print-ready sizes; share sheet.
+- Batch: CSV / JSON / lines import, payload templates, file-name templates, streaming ZIP, progress, cancel, error report.
+- History: local SQLite with favourites, tags, categories, search, rename, edit. Can be disabled and cleared.
+
+## Install
+
+```yaml
+dependencies:
+  codecraft_qr: ^0.1.0
+```
+
+Android: `minSdkVersion 24`. iOS: deployment target 15.5 or higher, and in `Info.plist`:
+
+```xml
+<key>NSCameraUsageDescription</key><string>Used only to scan QR codes on this device.</string>
+<key>NSPhotoLibraryUsageDescription</key><string>Used to scan QR codes from images you pick.</string>
+```
+
+## Use
+
+```dart
+await CodeCraftQR.initialize();
+
+final qr = CodeCraftQR.generateSync('https://iamrama.co.in/', style: QRStyle.modern);
+final check = await qr.validate();            // renders and decodes it again
+print(check.decoderVerified);
+
+final png = await qr.toPng(const QRExportConfig(size: 1024));
+final svg = await qr.toSvg();
+
+// Typed content
+final wifi = QRContent.wifi(ssid: 'Home', password: 'secret123');
+final wifiQr = CodeCraftQR.generateSync(wifi.payload);
+
+// Widget
+QRView(matrix: qr.matrix, style: qr.style, size: 240);
+
+// Scan (full-screen), then parse
+final result = await CodeCraftQR.scan(context);
+print(result?.parsed.type);
+
+// Scan an image
+final found = await CodeCraftQR.scanImage(QRImageSource.path('/path/to/image.png'));
+
+// History
+await CodeCraftQR.getHistory();
+await CodeCraftQR.clearHistory();
+```
+
+## Supported formats
+
+| | |
+|---|---|
+| Generated | QR Code, v1–40, L/M/Q/H |
+| Scanned (default) | QR Code. With `QRScanConfig(detectBarcodes: true)`, other 1D/2D formats supported by ML Kit (Android) and AVFoundation (iOS) |
+| Exported | PNG, SVG, PDF, ZIP |
+
+## Example app
+
+```bash
+cd example
+flutter pub get
+flutter run
+```
+
+The app, *CodeCraft QR Studio*, has ten screens (Dashboard, Create, Content Builder, Designer, Scanner, Scan Result, History, Export, Batch, Settings) and uses only the public SDK API.
+
+## Verify
+
+```bash
+flutter pub get
+dart format .
+flutter analyze
+flutter test
+cd example && flutter pub get && flutter analyze && flutter test && cd ..
+flutter test integration_test --device-id <device>   # run from example/, needs a device
+dart pub publish --dry-run
+```
+
+## Publish
+
+Only after every command above succeeds.
+
+```bash
+dart pub publish --dry-run
+dart pub publish
+```
+
+Or tag a release (`git tag v0.1.0 && git push --tags`) to publish through GitHub Actions with OIDC. Enable automated publishing for the repository on pub.dev first. Before publishing, replace the `repository` and `issue_tracker` placeholders in `pubspec.yaml` and check that the `environment` constraints suit stable Flutter.
+
+## Privacy and security
+
+- Everything runs on the device. QR content, images and history are never uploaded.
+- No automatic opening of URLs. The example app asks for confirmation and shows the destination first.
+- Exported SVG is generated by the SDK and checked for scripts, event handlers and external references.
+- Wi-Fi passwords and personal data are not written to logs and are redacted in batch error reports.
+- History is stored as plain text in the app's private SQLite database. Turn it off with `CodeCraftQR.setHistoryEnabled(false)` or `QRHistoryManager.enabled`.
+
+## Known limitations
+
+- ECI and multi-segment (mixed-mode) encoding are not supported; non-ASCII text is encoded as UTF-8 bytes, which most readers handle.
+- Custom module shapes render in PNG, PDF and the widget; SVG falls back to square modules for them.
+- The example's Wi-Fi result offers *Copy password*; there is no native "connect" action.
+- A scannability claim holds for the rendered image and the bundled decoder; real phones and printing can still differ, so test printed codes.
+- Camera and gallery scanning depend on platform engines and can only be tested on a device.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

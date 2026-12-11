@@ -1,0 +1,21 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+    - lib/src/messages.g.dart
+    - example/**
+
+linter:
+  rules:
+    - public_member_api_docs: false
+    - prefer_single_quotes
+    - unawaited_futures
+    - avoid_print
+    - always_declare_return_types

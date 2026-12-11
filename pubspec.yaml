@@ -1,0 +1,61 @@
+name: codecraft_qr
+description: A complete Flutter QR toolkit for generating, styling, scanning, parsing and exporting QR codes with smart content builders.
+version: 0.1.0
+homepage: https://iamrama.co.in/
+# repository: https://github.com/<your-account>/codecraft_qr   # <- add your real GitHub URL before publishing
+issue_tracker: https://github.com/<your-account>/codecraft_qr/issues
+screenshots:
+  - description: 'Home screen of the example app.'
+    path: screenshots/home.png
+  - description: 'QR scanner screen of the example app.'
+    path: screenshots/scanner.png
+
+topics:
+  - qr
+  - qr-code
+  - scanner
+  - barcode
+  - generator
+
+environment:
+  sdk: ^3.8.0
+  flutter: '>=3.32.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.19.0
+  plugin_platform_interface: ^2.0.2
+
+  # QR encoding (BSD-3-Clause) – proven encoder, no algorithm rewrite.
+  qr: ^3.0.2
+  # Independent pure-Dart ZXing port (Apache-2.0) used to verify rendered output
+  # and as gallery-scan fallback.
+  zxing2: ^0.2.3
+  # Camera scanner: ML Kit (Android) / AVFoundation (iOS) (BSD-3-Clause).
+  mobile_scanner: ^7.0.0
+  # Local history (BSD-2-Clause).
+  sqflite: ^2.4.0
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  # PDF export (Apache-2.0).
+  pdf: ^3.11.0
+  # System share sheet (BSD-3-Clause).
+  share_plus: '>=11.0.0 <14.0.0'
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^29.0.1
+  xml: ^6.5.0
+  archive: '>=3.6.0 <5.0.0'
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.rk.codecraft
+        pluginClass: CodecraftQrPlugin
+      ios:
+        pluginClass: CodecraftQrPlugin
